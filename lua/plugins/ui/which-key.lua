@@ -133,6 +133,7 @@ return {
             { "<leader>p", group = "Live preview", nowait = true, remap = false, icon = {icon = icon.ui.Target, color = "purple" }},
             { "<leader>pp", ":LivePreview start<CR>", desc = "Start", nowait = true, remap = false },
             { "<leader>px", ":LivePreview close<CR>", desc = "Close", nowait = true, remap = false },
+
         })
 
         require("which-key").setup(setup)

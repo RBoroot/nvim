@@ -1,7 +1,8 @@
 local opt = vim.opt
 
 -- UI
-opt.number = true
+opt.number = true -- absolute line numbers
+opt.relativenumber = false
 opt.cursorline = true
 opt.signcolumn = "yes"
 opt.laststatus = 3
@@ -15,6 +16,10 @@ opt.cmdheight = 0
 opt.fillchars = {
     eob = " ",
     stl = " ",
+    foldopen = "▾",
+    foldclose = "▸",
+    fold = " ",
+    foldinner = " ", -- hide numeric fold-nesting levels when the foldcolumn is too narrow
 }
 
 -- Search
@@ -35,7 +40,7 @@ opt.smartindent = true -- make indenting smarter again
 opt.shiftround = true
 
 -- Files
-opt.fileencoding = "utf-8" -- the encoding written to a file
+vim.o.fileencoding = "utf-8" -- the encoding written to a file
 opt.confirm = true -- Confirm to save changes before exiting modified buffer
 opt.swapfile = false -- creates a swapfile
 opt.backup = false
