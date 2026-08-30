@@ -120,6 +120,14 @@ return {
                 lsp_implementations = themes.get_dropdown({
                     initial_mode = "normal",
                 }),
+
+                lsp_document_symbols = themes.get_dropdown({
+                    initial_mode = "insert",
+                }),
+
+                lsp_workspace_symbols = themes.get_dropdown({
+                    initial_mode = "insert",
+                }),
             },
 
             extensions = {

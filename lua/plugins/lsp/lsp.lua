@@ -14,7 +14,7 @@ return {
     {
         "neovim/nvim-lspconfig",
         event = { "BufReadPre", "BufNewFile" },
-        cmd = { "LspInfo", "LspStart" },
+        -- cmd = { "LspInfo", "LspStart" },
 
         dependencies = {
             "williamboman/mason-lspconfig.nvim",
@@ -107,6 +107,19 @@ return {
 
             setup("clangd", {
                 single_file_support = true,
+
+                root_dir = function(bufnr, on_dir)
+                    local root = vim.fs.root(bufnr, {
+                        "compile_commands.json",
+                        "CMakeLists.txt",
+                        ".git",
+                    })
+
+                    if root then
+                        on_dir(root)
+                    end
+                end,
+
             })
 
             setup("cmake")

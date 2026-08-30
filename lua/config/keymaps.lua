@@ -1,15 +1,6 @@
 local keymap = vim.keymap.set
 
 --------------------------------------------------------------------------------
--- Window Navigation
---------------------------------------------------------------------------------
-
-keymap("n", "<C-h>", "<C-w><C-h>", { desc = "Focus left window" })
-keymap("n", "<C-j>", "<C-w><C-j>", { desc = "Focus lower window" })
-keymap("n", "<C-k>", "<C-w><C-k>", { desc = "Focus upper window" })
-keymap("n", "<C-l>", "<C-w><C-l>", { desc = "Focus right window" })
-
---------------------------------------------------------------------------------
 -- Insert & Command Mode
 --------------------------------------------------------------------------------
 
@@ -89,7 +80,7 @@ end, {
 keymap({ "n", "v" }, "<D-v>", '"+p', { desc = "Paste from clipboard" })
 keymap("i", "<D-v>", "<C-r>+", { desc = "Paste from clipboard" })
 keymap("c", "<D-v>", "<C-r>+", { desc = "Paste from clipboard" })
-keymap("t", "<D-v>", "<C-r>+", { desc = "Paste from clipboard" })
+keymap("t", "<D-v>", "<C-\\><C-N>\"+pa", { desc = "Paste from clipboard" })
 
 --------------------------------------------------------------------------------
 -- Oil.nvim

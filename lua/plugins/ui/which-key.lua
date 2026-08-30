@@ -34,14 +34,17 @@ return {
 
             -- Telescope
             { "<leader>f", group = "Find", nowait = true, remap = false, icon = {icon = icon.ui.Telescope, color = "green" }},
-            { "<leader>fc", "<cmd>Telescope colorscheme<cr>", desc = "Colorscheme", nowait = true, remap = false },
+            { "<leader>fC", "<cmd>Telescope colorscheme<cr>", desc = "Colorscheme", nowait = true, remap = false },
             { "<leader>ff", "<cmd>Telescope find_files<cr>", desc = "Find files", nowait = true, remap = false },
             { "<leader>fh", "<cmd>Telescope help_tags<cr>", desc = "Help", nowait = true, remap = false },
             { "<leader>fl", "<cmd>Telescope resume<cr>", desc = "Last Search", nowait = true, remap = false },
             { "<leader>fr", "<cmd>Telescope oldfiles<cr>", desc = "Recent File", nowait = true, remap = false },
             { "<leader>fp", "<cmd>Oil<cr>", desc = "Open Directory", nowait = true, remap = false },
             { "<leader>ft", "<cmd>Telescope live_grep<cr>", desc = "Find Text", nowait = true, remap = false },
+            { "<leader>fc", "<cmd>Telescope current_buffer_fuzzy_find<cr>", desc = "Find Text in File", nowait = true, remap = false },
             { "<leader>fR", "<cmd>Telescope lsp_references<cr>", desc = "Find References", nowait = true, remap = false },
+            { "<leader>fs", "<cmd>Telescope lsp_document_symbols<cr>", desc = "Find Symbol", nowait = true, remap = false },
+            { "<leader>fw", "<cmd>Telescope lsp_dynamic_workspace_symbols<cr>", desc = "Find Workspace Symbols", nowait = true, remap = false },
 
             -- LSP
             { "<leader>l", group = "LSP", nowait = true, remap = false, icon = {icon = icon.kind.Event, color = "purple" }},
@@ -80,14 +83,21 @@ return {
             { "<leader>i3", ":TSCppRuleOf3<CR>", desc = "Add rule of 3", mode = "v", nowait = true, remap = false },
             { "<leader>i5", ":TSCppRuleOf5<CR>", desc = "Add rule of 5", mode = "v", nowait = true, remap = false },
 
+            -- OpenCode
+            { "<leader>a", group = "Ai", nowait = true, remap = false },
+            { "<leader>aa", function() require("opencode").ask("@this: ") end, desc = "Ask Opencode", mode = { "n", "x" }, nowait = true, remap = false },
+            { "<leader>as", function() require("opencode").select() end, desc = "Select Opencode", mode = { "n", "x" }, nowait = true, remap = false },
+            { "go", function() return require("opencode").operator("@this ") end, desc = "Append range to Opencode", mode = { "n", "x" }, expr = true, nowait = true, remap = false },
+            { "goo", function() return require("opencode").operator("@this ") .. "_" end, desc = "Append line to Opencode", mode = "n", expr = true, nowait = true, remap = false },
+
             -- Debug
             { "<leader>d", group = "Debug", nowait = true, remap = false },
+            { "<leader>da", function() require("dap").continue({ before = function() return vim.fn.input("Args: ") end }) end, desc = "Run with Args", nowait = true, remap = false },
             { "<leader>dU", function() require("dapui").toggle({}) end, desc = "Dap UI", nowait = true, remap = false, icon = {icon = icon.diagnostics.Debug, color = "purple"}},
             { "<leader>de", function() require("dapui").eval() end, desc = "Eval", mode = { "n", "v" }, nowait = true, remap = false },
             { "<leader>dT", function() require("dap").set_breakpoint(vim.fn.input('Breakpoint condition: ')) end, desc = "Breakpoint Condition", nowait = true, remap = false },
             { "<leader>dt", function() require("dap").toggle_breakpoint() end, desc = "Toggle Breakpoint", nowait = true, remap = false },
             { "<leader>dc", function() require("dap").continue() end, desc = "Continue", nowait = true, remap = false },
-            { "<leader>da", function() require("dap").continue({ before = get_args }) end, desc = "Run with Args", nowait = true, remap = false },
             { "<leader>dC", function() require("dap").run_to_cursor() end, desc = "Run to Cursor", nowait = true, remap = false },
             { "<leader>dg", function() require("dap").goto_() end, desc = "Go to line (no execute)", nowait = true, remap = false },
             { "<leader>di", function() require("dap").step_into() end, desc = "Step Into", nowait = true, remap = false },
@@ -116,7 +126,8 @@ return {
 
             -- Spellwarn
             { "<leader>s", group = "Spellwarn", nowait = true, remap = false, icon = icon.ui.Pencil },
-            { "<leader>st", ":set invspell<CR>, :Spellwarn toggle<CR>", desc = "Toggle", nowait = true, remap = false},
+            { "<leader>st", ":set invspell<CR>", desc = "Toggle spell", nowait = true, remap = false },
+            { "<leader>sw", ":Spellwarn toggle<CR>", desc = "Spellwarn toggle", nowait = true, remap = false },
 
             -- Live preview
             { "<leader>p", group = "Live preview", nowait = true, remap = false, icon = {icon = icon.ui.Target, color = "purple" }},

@@ -1,14 +1,15 @@
 return {
     "HakonHarnes/img-clip.nvim",
-    -- event = "VeryLazy",
-    config = function ()
-        require("img-clip").setup({
-            opts = {
 
-            },
+    config = function()
+        require("img-clip").setup({
             keys = {
-                { "<leader>x", "<cmd>PasteImage<cr>", desc = "Paste image from system clipboard" },
+                {
+                    "<leader>x",
+                    "<cmd>PasteImage<cr>",
+                    desc = "Paste image from system clipboard",
+                },
             },
         })
-    end
+    end,
 }

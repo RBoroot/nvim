@@ -1,6 +1,6 @@
 return {
     'jakemason/ouroboros',
-    requires = { { 'nvim-lua/plenary.nvim' } },
+    dependencies = { { 'nvim-lua/plenary.nvim' } },
     config = function()
         require('ouroboros').setup({
             extension_preferences_table = {

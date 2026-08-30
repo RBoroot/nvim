@@ -72,6 +72,18 @@ vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 vim.g.nvim_tree_respect_buf_cwd = 1
 
+-- Filetypes
+vim.filetype.add({
+    extension = {
+        cpp = "cpp",
+        cc = "cpp",
+        cxx = "cpp",
+        hpp = "cpp",
+        hxx = "cpp",
+        h = "cpp",
+    },
+})
+
 -- Neovide
 if vim.g.neovide then
     vim.o.guifont = "JetBrainsMono Nerd Font:h11"
