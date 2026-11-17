@@ -106,6 +106,13 @@ return {
             ------------------------------------------------------------------
 
             setup("clangd", {
+                filetypes = {
+                    "c",
+                    "cpp",
+                    "objc",
+                    "objcpp",
+                    "cuda",
+                },
                 single_file_support = true,
 
                 root_dir = function(bufnr, on_dir)
