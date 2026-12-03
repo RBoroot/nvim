@@ -85,6 +85,8 @@ return {
 
             -- OpenCode
             { "<leader>a", group = "Ai", nowait = true, remap = false },
+            { "<leader>at", function() vim.cmd("botright vsplit") vim.cmd("terminal opencode") vim.cmd("startinsert") end, desc = "Open Opencode TUI", nowait = true, remap = false },
+
             { "<leader>aa", function() require("opencode").ask("@this: ") end, desc = "Ask Opencode", mode = { "n", "x" }, nowait = true, remap = false },
             { "<leader>as", function() require("opencode").select() end, desc = "Select Opencode", mode = { "n", "x" }, nowait = true, remap = false },
             { "go", function() return require("opencode").operator("@this ") end, desc = "Append range to Opencode", mode = { "n", "x" }, expr = true, nowait = true, remap = false },
