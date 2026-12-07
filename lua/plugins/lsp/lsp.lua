@@ -74,11 +74,9 @@ return {
             require("mason-lspconfig").setup({
                 ensure_installed = {
                     "clangd",
-                    "cmake",
                     "cssls",
                     "emmet_language_server",
                     "glsl_analyzer",
-                    "glslls",
                     "html",
                     "lua_ls",
                     "neocmake",
@@ -129,7 +127,7 @@ return {
 
             })
 
-            setup("cmake")
+            -- setup("cmake")
 
             setup("neocmake")
 
@@ -139,13 +137,13 @@ return {
 
             setup("glsl_analyzer")
 
-            setup("glslls", {
-                cmd = {
-                    "glslls",
-                    "--stdin",
-                    "--target-env=opengl",
-                },
-            })
+            -- setup("glslls", {
+            --     cmd = {
+            --         "glslls",
+            --         "--stdin",
+            --         "--target-env=opengl",
+            --     },
+            -- })
 
             setup("html")
 
